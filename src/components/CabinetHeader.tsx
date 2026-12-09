@@ -6,8 +6,8 @@ import { sound } from '../utils/audio';
 interface CabinetHeaderProps {
   profile: RiderProfile;
   onOpenGarage: () => void;
-  activeSection: string;
-  setActiveSection: (sec: string) => void;
+  activeSection?: string;
+  setActiveSection?: (sec: string) => void;
 }
 
 export const CabinetHeader: React.FC<CabinetHeaderProps> = ({
@@ -98,7 +98,7 @@ export const CabinetHeader: React.FC<CabinetHeaderProps> = ({
           return (
             <button
               key={id}
-              onClick={() => { sound.playShifterClick(); setActiveSection(id); }}
+              onClick={() => { sound.playShifterClick(); setActiveSection?.(id); }}
               className={`px-3.5 py-2 text-[10px] font-extrabold tracking-[1.5px] uppercase transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                 isActive
                   ? 'bg-[#E10600] text-white clip-bevel-sm shadow-[0_0_15px_rgba(225,6,0,0.3)]'
